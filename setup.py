@@ -24,7 +24,7 @@ with io.open(os.path.join(CURDIR, "README.md"), "r", encoding="utf-8") as f:
 
 
 def get_version():
-    main_file = os.path.join(CURDIR, "grdfibo", "grdfibo_cli.py")
+    main_file = os.path.join(CURDIR, "grdfibo", "grdfibo.py")
     _version_re = re.compile(r"__version__\s+=\s+(?P<version>.*)")
     with open(main_file, "r", encoding="utf8") as f:
         match = _version_re.search(f.read())
@@ -46,7 +46,7 @@ setup(
     keywords=[],
     scripts=[],
     entry_points={"console_scripts": [
-        "grdfibo=grdfibo.grdfibo_cli:main"
+        "grdfibo=grdfibo.grdfibo:main"
         ]},
     #data_files=[("share/man/man6", ["man/grdfibo.6"])],
     zip_safe=False,
