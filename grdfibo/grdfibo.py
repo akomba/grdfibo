@@ -1,19 +1,23 @@
 import sys
-from glx.apphelper import *
+import glx.apphelper
+import glx.helper as helper
+import os
 
+CONFIG_TEMPLATE = "config_template.toml"
 APPNAME = "grdfibo"
 __version__ = "0.0.1"
 
 
-CONFIG_TEMPLATE= { 
-    "attribute_id":False,
-    "collection_id":1
-}
-
 def main(community_name=None):
-    appupdate(calc_value,APPNAME,CONFIG_TEMPLATE,__version__,"grd",community_name) 
+    config_template = os.path.join(os.path.dirname(os.path.abspath(__file__)),CONFIG_TEMPLATE)
+    config = helper.load_app_config(community_name,APPNAME,config_template)
+    if not config:
+        return False
+    
+    glx.apphelper.appupdate(calc_value,APPNAME,config,"grd",community_name) 
 
-def calc_value(ecount):
+def calc_value(asset_list):
+    ecount = len(asset_list)
     if ecount >= 144:
         return 2
     elif ecount >= 89:
